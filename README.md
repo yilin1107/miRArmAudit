@@ -4,7 +4,7 @@
 
 ## Try it offline
 
-Download and extract the [v0.3.0 source](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.3.0), or clone the repository. In its root directory, run the following commands with Python 3.11 or later. The source scripts use only the Python standard library.
+Download and extract the [v0.4.0 source](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.4.0), or clone the repository. In its root directory, run the following commands with Python 3.11 or later. The source scripts use only the Python standard library. This example and the tests require no network access.
 
 ```sh
 python -B examples/demo.py demo
@@ -12,6 +12,26 @@ python -B -m unittest discover -s tests -v
 ```
 
 Open `demo/audit/report.html`. The example constructs two pairs and four libraries from invented strings and counts. In the first red library, the exact rule favors 3p (10 versus 16 reads), while pooling favors 5p (22 versus 16). Removing either of two extra 5p tags produces a tie. See the [worked example](EXAMPLES.md) for the expected tables, denominators and individual commands. Choose a new output directory for each run.
+
+## Reproduce the public analyses
+
+Run the workflow below from a source checkout. It retrieves complete public reference files and counts for synthetic standards over HTTPS. It verifies the inputs, runs the benchmark, compares two annotation policies and builds fixed-start 3′ pools. No sample or target list is uploaded.
+
+```sh
+python -B examples/replay.py --out replay
+```
+
+Inspect `replay/standards/standards.svg` for coverage and median error, `replay/policies.tsv` for the effect of version choice, and `replay/replay.json` for the source versions and output checksums. The [reproduction guide](docs/reproduction.md) explains expected values, optional study inputs and the scope of the public checks.
+
+To run one component from an installed package, use a new output directory.
+
+```sh
+mirarm-standards --out standards
+mirarm-references --all-human --out refs
+mirarm-references --all-human --policy strict --out refs-strict
+```
+
+The [standards workflow](docs/standards.md) checks 25 laboratory and protocol combinations and nine median errors against the published input design. The [reference builder](docs/references.md) resolves mature products from miRBase 23.1 and MirGeneDB records in RNAcentral 28.0. It reports missing and ambiguous pairs explicitly. See [source terms](docs/sources.md) before sharing outputs.
 
 ## Use your own inputs
 
@@ -46,6 +66,8 @@ From the source root run `python -m pip install .` in a virtual environment. Bui
 
 | Command | Purpose |
 | --- | --- |
+| `mirarm-standards` | Recalculate coverage and errors from the multi-site synthetic mixtures. |
+| `mirarm-references` | Build an arm panel from pinned miRBase and RNAcentral records. |
 | `mirarmaudit` | Count targets and compare rules, with optional group contrasts and single-sequence omissions. |
 | `mirarm-panel` | Convert labeled FASTA inputs to an exact-match panel. |
 | `mirarm-custom` | Build exact and pooled definitions from mature and precursor FASTA files. |

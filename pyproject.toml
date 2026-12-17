@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mirarmaudit"
-version = "0.3.0"
+version = "0.4.0"
 description = "Audit the sensitivity of microRNA arm ratios to sequence definitions and individual isomiRs"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -27,7 +27,9 @@ mirarm-panel = "panel_from_fasta:main"
 mirarm-custom = "custom_panel:main"
 mirarm-rank = "rank_omissions:main"
 mirarm-strand = "strand_audit:main"
+mirarm-standards = "mra_standards:main"
+mirarm-references = "mra_references:main"
 
 [tool.setuptools]
 package-dir = {"" = "armcheck"}
-py-modules = ["mirarmaudit", "panel_from_fasta", "custom_panel", "strand_audit", "rank_omissions"]
+py-modules = ["mirarmaudit", "panel_from_fasta", "custom_panel", "strand_audit", "rank_omissions", "mra_references", "mra_standards"]

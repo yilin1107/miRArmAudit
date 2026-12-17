@@ -16,7 +16,7 @@ from itertools import combinations
 from pathlib import Path
 from statistics import mean, median
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 ARMS = ("5p", "3p")
 LABEL = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.:+-]*$")
 

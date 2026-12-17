@@ -21,3 +21,16 @@ private/
 *.cram
 *.sam
 *.sra
+refs-strict/
+standards/
+refs/
+references/
+replay/
+work/
+*.fa
+*.fasta
+*.tsv
+*.csv
+*.zip
+*.fq.gz
+*.fastq.gz
