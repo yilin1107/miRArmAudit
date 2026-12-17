@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirarmaudit"
+version = "0.3.0"
+description = "Audit the sensitivity of microRNA arm ratios to sequence definitions and individual isomiRs"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "miRArmAudit contributors" }]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/yilin1107/miRArmAudit"
+Releases = "https://github.com/yilin1107/miRArmAudit/releases"
+
+[project.scripts]
+mirarmaudit = "mirarmaudit:main"
+mirarm-panel = "panel_from_fasta:main"
+mirarm-custom = "custom_panel:main"
+mirarm-rank = "rank_omissions:main"
+mirarm-strand = "strand_audit:main"
+
+[tool.setuptools]
+package-dir = {"" = "armcheck"}
+py-modules = ["mirarmaudit", "panel_from_fasta", "custom_panel", "strand_audit", "rank_omissions"]

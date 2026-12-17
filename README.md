@@ -1,0 +1,61 @@
+# miRArmAudit
+
+**How much does the choice of a mature sequence change the apparent balance of the two microRNA arms?** miRArmAudit counts exact insert matches under alternative sequence definitions and compares log₂(5p / 3p). It can remove each additional isomiR in turn to identify which sequences change a conclusion.
+
+## Try it offline
+
+Download and extract the [v0.3.0 source](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.3.0), or clone the repository. In its root directory, run the following commands with Python 3.11 or later. The source scripts use only the Python standard library.
+
+```sh
+python -B examples/demo.py demo
+python -B -m unittest discover -s tests -v
+```
+
+Open `demo/audit/report.html`. The example constructs two pairs and four libraries from invented strings and counts. In the first red library, the exact rule favors 3p (10 versus 16 reads), while pooling favors 5p (22 versus 16). Removing either of two extra 5p tags produces a tie. See the [worked example](EXAMPLES.md) for the expected tables, denominators and individual commands. Choose a new output directory for each run.
+
+## Use your own inputs
+
+Prepare UTF-8 tab-separated files with header rows.
+
+| File | Required columns | Interpretation |
+| --- | --- | --- |
+| Panel | `rule`, `pair`, `arm`, `sequence` | One sequence assignment per row. Use `5p` or `3p`. Reference sequences contain A, C, G and T after case normalization and U-to-T conversion. |
+| Manifest | `sample`, `group`, `path` | One unique sample and distinct input path per row. Relative paths resolve from the manifest directory. |
+| Counts | `sequence`, `count` | Exactly two columns. Use nonnegative integer counts of complete inserts. Trimmed four-line FASTQ files with `.fastq` or `.fq` extensions also work. Both formats support gzip. |
+| Optional donor map | `sample`, `donor` | For the local screen, identify libraries from the same donor so their counts can be excluded together when ranking by other donors. |
+
+Prepare adapters and read orientation upstream. The counter matches the complete insert without alignment, trimming or mismatch tolerance. Use FASTA files you have permission to process, or define a panel yourself. The [example commands](EXAMPLES.md#run-individual-stages) also show how to build the two rules from paired mature and precursor FASTA records.
+
+```sh
+python armcheck/mirarmaudit.py --panel panel.tsv --manifest manifest.tsv --variants exact pool --out audit
+python local_screen.py --panel panel.tsv --manifest manifest.tsv --rules exact pool --screen all --out screen
+```
+
+Replace `exact` and `pool` with the rule labels in your panel. For the nested screen, the pooled set must contain the exact set for each arm. The custom FASTA builder defaults to the labels `miRBase` and `pool`. The label alone says nothing about the origin of a file.
+
+## Interpret the results
+
+- **Coverage.** By default, both arms must have at least 10 counts under each rule. The main comparison requires support in every library. The local screen evaluates each eligible pair and library separately. Keep excluded observations separate from observations without a change.
+- **Direction.** Positive log ratios favor 5p and negative values favor 3p. Opposite calls require strictly different signs. Ties stay in the denominator. An optional `--contrast A B` reports the mean log ratio in group A minus the mean in group B. These are descriptive differences.
+- **Sharing.** The default `--shared allow` credits a tag to each of its assignments within a rule. Use `--shared drop` to remove tags shared within that rule. Counts across targets may overlap.
+- **Omissions.** The full screen tests each additional sequence in its assigned arm with all other assignments held fixed. For nested rules, `--screen local-top1` checks the largest additional count on each arm in each eligible library. It can flag a change in opposite status without listing every influential tag. A rank computed across libraries answers a different question. A rank among other donors can exist even for a tag with zero counts there. Check support before interpreting that rank.
+
+## Optional installation
+
+From the source root run `python -m pip install .` in a virtual environment. Building requires setuptools and wheel. Each command accepts `--help`.
+
+| Command | Purpose |
+| --- | --- |
+| `mirarmaudit` | Count targets and compare rules, with optional group contrasts and single-sequence omissions. |
+| `mirarm-panel` | Convert labeled FASTA inputs to an exact-match panel. |
+| `mirarm-custom` | Build exact and pooled definitions from mature and precursor FASTA files. |
+| `mirarm-rank` | Compare count-ranked subsets with the full omission scan from a completed audit. |
+| `mirarm-strand` | Flag distinct reverse complements in a supplied background. A hit alone cannot establish read orientation. |
+
+Run `python local_screen.py --help` in the source checkout for the companion screen. The companion, worked example and tests are distributed with the source and are separate from the installed commands.
+
+## License, attribution and privacy
+
+The [MIT License](LICENSE) covers the original software, documentation and synthetic examples in this repository. Cite the version and commit using [CITATION.cff](CITATION.cff). Record the source, release, checksums and applicable terms of your own references separately.
+
+No third-party annotation collection, study panel or participant data is included. The software license grants no rights to those materials. Results can contain identifiers, sequences, counts and file fingerprints. Keep sensitive inputs and outputs in an approved environment. Use invented inputs for public bug reports.

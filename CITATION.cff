@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the software version and the commit used for your analysis."
+title: "miRArmAudit"
+type: software
+authors:
+  - name: "miRArmAudit contributors"
+version: "0.3.0"
+date-released: 2026-12-18
+repository-code: "https://github.com/yilin1107/miRArmAudit"
+url: "https://github.com/yilin1107/miRArmAudit/releases/tag/v0.3.0"
+license: MIT
+keywords:
+  - microRNA
+  - isomiR
+  - reproducibility
