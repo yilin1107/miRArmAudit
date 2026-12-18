@@ -29,6 +29,10 @@ For `toy-Alpha` in `red1`, the exact counts are 10 on the 5p arm and 16 on the 3
 
 The ranking table counts one trial per omitted tag across all libraries for each completely supported pair. The library-specific tables count a separate test in each eligible library. A tie counts as neither arm being favored. These distinctions explain the different totals.
 
+## Compare group shortlists
+
+Run `python -B examples/shortlists.py toy` from the checkout root. The [four-library walkthrough](docs/ranges.md) explains the expected events, endpoints and nearest contrasts. For the count audit above, run `python -B armcheck/ranges.py --audit demo/audit --out demo/directions`. The closest value for toy-Alpha is +0.076002. Both shortlists reproduce the limits.
+
 ## Run individual stages
 
 The following commands reproduce the example in a second directory. The first command writes only the invented inputs. The custom builder also runs an initial eligibility audit. The separate audit command adds a group contrast.

@@ -8,6 +8,8 @@ from geo_ranges import unpack
 from local_screen import Screen
 
 
+from geo_groups import opposite_signs
+
 def screen(root, series, panel, shared="allow", minimum=10, exclude=False):
     old = panel == "original"
     path = root / ("armcheck/data/panel.tsv" if old else "custom/targets/panel.tsv")
@@ -169,7 +171,7 @@ def thyroid():
                     stable = 0
                     for k in range(len(blocks)):
                         a, b, c = (mean(v[:k] + v[k + 1 :]) for v in (xx, yy, zz))
-                        stable += int((a * b < 0) != (a * c < 0))
+                        stable += int((opposite_signs(a, b)) != (opposite_signs(a, c)))
                     data.append(
                         dict(
                             pair=p,
@@ -182,9 +184,9 @@ def thyroid():
                             pooled=y,
                             revised=z,
                             abs_shift=abs(z - y),
-                            reversal_before=int(x * y < 0),
-                            reversal_after=int(x * z < 0),
-                            changes_call=int((x * y < 0) != (x * z < 0)),
+                            reversal_before=int(opposite_signs(x, y)),
+                            reversal_after=int(opposite_signs(x, z)),
+                            changes_call=int((opposite_signs(x, y)) != (opposite_signs(x, z))),
                             margin=min(abs(x), abs(y), abs(z)),
                             loo_changes=stable,
                         )
@@ -205,7 +207,8 @@ def thyroid():
         else:
             expanded = data
         intervals, _ = unpack(data)
-        ranges.extend(dict(required=n, **r) for r in intervals)
+        # Aggregate input has no per-library shares. Do not emit empty fraction fields.
+        ranges.extend(dict(required=n, **{k:v for k,v in r.items() if v is not None}) for r in intervals)
         changes = [r for r in data if r["changes_call"]]
         summaries.append(
             dict(

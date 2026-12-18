@@ -1,4 +1,4 @@
-# Public FASTQ checks for miRArmAudit 0.5.0
+# Public FASTQ checks for miRArmAudit 0.6.0
 
 These checks use public human cell-line libraries that are separate from the bundled synthetic examples and the study replay. Each check starts from untrimmed single-end reads. All three scripts call the installed command and independently recount every retained insert. The two multi-library checks also recalculate arm totals from the generated panel, repeat the omission calculations and verify both endpoints of the group contrast. They test implementation agreement conditional on the panel and trimming choices. They cannot establish biological accuracy, a clinical effect or a preferred counting rule.
 

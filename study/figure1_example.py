@@ -1,4 +1,4 @@
-"""Reconstruct the single constructed pair shown in Figure 1 with miRArmAudit 0.5.0."""
+"""Reconstruct the single constructed pair shown in Figure 1 with miRArmAudit 0.6.0."""
 import argparse
 import csv
 import math
@@ -27,7 +27,7 @@ def run(data, out):
     src = SOURCE
     exe = src/'armcheck'/'mirarmaudit.py'
     version = subprocess.check_output([sys.executable, '-B', str(exe), '--version'], text=True)
-    check('0.5.0' in version, 'Use the source for miRArmAudit 0.5.0.')
+    check('0.6.0' in version, 'Use the source for miRArmAudit 0.6.0.')
     ref = {r['arm']:r for r in read(data/'tables'/'S26_arm_crosswalk.tsv') if r['pair']==PAIR}
     short, long = ref['5p']['archive'], ref['5p']['MirGeneDB']
     opp = ref['3p']['archive']

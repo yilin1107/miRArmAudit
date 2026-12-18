@@ -1,4 +1,4 @@
-"""Audit each library with nested exact and pooled rules. Companion to miRArmAudit 0.5.0."""
+"""Audit each library with nested exact and pooled rules. Companion to miRArmAudit 0.6.0."""
 
 import argparse
 import csv

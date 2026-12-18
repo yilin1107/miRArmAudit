@@ -1,4 +1,4 @@
-# ENCODE validation of miRArmAudit 0.5.0
+# ENCODE validation of miRArmAudit 0.6.0
 
 We used one complete, nominally 43-cycle single-end microRNA-seq file from each of two human cell lines. Both files were generated on the Illumina NextSeq 500 and released by ENCODE on 2020-06-11. We omitted the separate 74-cycle files from each experiment to keep read lengths comparable. Each file represents one library with no biological replication. The contrast tests software behavior. It does not estimate a population effect.
 
@@ -15,7 +15,7 @@ We used `--trim5 6 --adapter ACGGGCTA` with the first eight bases of the 3′ ad
 
 ## Reproduction
 
-From the repository root use an installed mirarmaudit 0.5.0 executable, a new working directory and the human miRBase 23.1 input cache. The script uses the Python standard library. Only the two named public files are downloaded by the script. The CLI can also retrieve its reference inputs if `--refs` is omitted.
+From the repository root use an installed mirarmaudit 0.6.0 executable, a new working directory and the human miRBase 23.1 input cache. The script uses the Python standard library. Only the two named public files are downloaded by the script. The CLI can also retrieve its reference inputs if `--refs` is omitted.
 
 ```sh
 python -B examples/verify_encode.py --work encode_check --fetch --refs /path/to/cache

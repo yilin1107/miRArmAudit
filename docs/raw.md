@@ -67,7 +67,7 @@ For offline execution add either of the following.
 - `counts/`, `panel.tsv` and `manifest.tsv` can be reused without rereading FASTQ. A generated `reference/` includes inclusion decisions and provenance.
 - `audit/` contains both rule-specific arm counts, ratios and a complete single-sequence omission scan restricted to common coverage.
 - `fast/` tests the most abundant additional tag on each arm locally. `full/` enumerates all eligible omissions at the individual library level. Both include partially covered pairs. The workflow checks agreement on the numbers of eligible and affected observations. A tied result can resolve an initially opposite call.
-- With two groups, `ranges/ranges.tsv` includes the original pooled group estimate, both extremes over valid one-at-a-time omissions and the sequences attaining them. `ranges/trials.tsv` identifies changes in group status. Ranges measure the impact of counting definitions without providing confidence intervals.
+- With two groups, `ranges/ranges.tsv` includes the original pooled group estimate, both extremes over valid one-at-a-time omissions and the sequences attaining them. `ranges/trials.tsv` identifies changes in group status. See [group sensitivity](ranges.md) for the fraction and abundance shortlists, endpoint errors and signed values closest to zero. Ranges measure the impact of counting definitions without providing confidence intervals.
 
 ## Recheck public read processing
 

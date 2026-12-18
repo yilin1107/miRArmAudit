@@ -17,7 +17,8 @@ from itertools import combinations
 from pathlib import Path
 from statistics import mean, median
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
+SIGN_TOL = 1e-12
 ARMS = ("5p", "3p")
 LABEL = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.:+-]*$")
 
@@ -135,7 +136,8 @@ def val(x):
     if x is None:
         return "NA"
     if isinstance(x, float):
-        return format(x, ".12g")
+        # Preserve binary64 contrasts across TSV round trips, including ties.
+        return format(x, ".17g")
     return x
 
 
@@ -148,7 +150,7 @@ def emit(path, header, rows):
 
 
 def sign(x):
-    return 0 if abs(x) < 1e-12 else (1 if x > 0 else -1)
+    return 0 if abs(x) < SIGN_TOL else (1 if x > 0 else -1)
 
 
 def dom(x):

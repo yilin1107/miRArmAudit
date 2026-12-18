@@ -125,7 +125,7 @@
     "tables/S11_extra_variants.tsv": "86bdf9e6b14479bbfa6fd93c6475ba0ca93811040aee16e4bc9fbb7edb4e84dc",
     "tables/S1_thresholds.tsv": "8eb298460e4b2f0c0e770e860ad5f0f6f5c88802b8811dd30cb81013bd115137",
     "tables/S29_public_deletions.tsv": "90b27c026c9831ce8bb9fe28340b116a79d4e4135f912bc2c79f9c1dbc38dcbe",
-    "tables/S2_pair_sensitivity.tsv": "c3573a60d9c987f066afee8a17a0e4dad307d8cc8a2181d45629d5d0ffd30e87",
+    "tables/S2_pair_sensitivity.tsv": "d3463debd333d7569b247b8cc1c7689ebea31b7f141d4fd519ccdb6132016e33",
     "tables/S30_deletion_summary.tsv": "7b3fbb00436d643af8aa948a91b17d1007580c8f2369b8f901b4d3ba6f1e9f8e",
     "tables/S31_donor_omissions.tsv": "510da63a51e92cccc504b274f8d6330bc98132b2d1073fe35db841bc7174a897",
     "tables/S34_ranked_trials.tsv": "aec7fdf0c510ae349ddf68d4cc3d8ffe92c0fc3314397a4478602748c83e7bfa",
@@ -133,7 +133,7 @@
     "tables/S36_custom_rank_details.tsv": "9bb720104d7c2b847ef841c403c4176ce85d4d39c3d34a2f9445ba071664c532",
     "tables/S3_rule_comparisons.tsv": "b13f892088fe4eabf5f050b252ea2987c354a8de7f363862689947b809b5a710",
     "tables/S49_public_screens.tsv": "dcdb74a56a5a350f112212ef1bdb505460db560b35d890d75cf42f12e3729095",
-    "tables/S4_protocols.tsv": "b2b8ad5406b10ff5fb90437d2be6136f166e0f275c66e1a496e75b69c0189c7d",
+    "tables/S4_protocols.tsv": "33b6165a73095ab79fb54c74ee13bf780d4ad93e52c25a60aa7b3d2445de13c2",
     "tables/S50_public_margins.tsv": "2f2e7a2d731178695b62327d29fd07eca63e58942dfb10176d00a4557a7580aa",
     "tables/S51_public_events.tsv": "1ddf1aac423869007da337b45705c4697c7df2d94b84a952d17f2aa6e1a4d703",
     "tables/S52_public_folds.tsv": "2ba6e83fc5ccff543fad4fd6c719fbe5cfba89bbbb73b5384bbe00d429f88d95",
@@ -153,9 +153,9 @@
     "tables/S77_geo_eligibility.tsv": "340d09ba6eb4aa7a8cf71b6fce7f4b261cd8a90981fe5ff012ce9925b92a522e",
     "tables/S78_miR144.tsv": "1bd5504d6d7311ebc5d50509c7164ddaf4219308b774b957ca345919273c4f4a",
     "tables/S79_thyroid_eligibility.tsv": "3ee91575ccef47b23af8f273888aac590f7201e1be51c08c18a005c7561ce8ad",
-    "tables/S7_custom_results.tsv": "0623dfacc8f4a317f4a12ef148de9ba50af0e6d99794844a8ef9cad33451a2c5",
+    "tables/S7_custom_results.tsv": "fda94afb77e218f4efb9b540e1330fe40898fa2abc7b23203dc1bfe779a45ae5",
     "tables/S80_thyroid_omissions.tsv": "4fdc24b956573c627efcf2c43472b002d535f59865de24389d46e6418b07891b",
-    "tables/S82_thyroid_ranges.tsv": "9494c9ad58bffbf711bf5c8798d295de2adc33b61d24a73eb0561dd6e6f8c9ed",
+    "tables/S82_thyroid_ranges.tsv": "9abeb5bdc4a252089f5e463df5706252f08f23a9ee4256a65edb62c674c21dba",
     "tables/S9_omission_benchmark.tsv": "b4eb5d27868f2cd173cc53e230d2302124334904cc4e93c876947c272d52b80a"
   }
 }

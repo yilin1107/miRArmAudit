@@ -33,6 +33,10 @@ SCOPES = {
 }
 
 
+def opposite_signs(a, b):
+    return min(abs(a), abs(b)) >= 1e-12 and a * b < 0
+
+
 def require(test, message):
     if not test:
         raise ValueError(message)
@@ -149,7 +153,7 @@ def summarize_draws(pair, rule, values, blocks):
                     "visit": visit,
                     "protocols": len(v),
                     "opposite_to_archive": sum(
-                        a * b < 0 for a, b in zip(v, exact, strict=True)
+                        opposite_signs(a, b) for a, b in zip(v, exact, strict=True)
                     ),
                     "any_opposite": int(lo < 0 < hi),
                     "mixed_including_ties": int(
@@ -160,7 +164,7 @@ def summarize_draws(pair, rule, values, blocks):
                     "max_log2": hi,
                     "spread": hi - lo,
                     "opposing_comparisons": sum(
-                        a * b < 0 for a, b in combinations(v, 2)
+                        opposite_signs(a, b) for a, b in combinations(v, 2)
                     ),
                 }
             )
@@ -253,11 +257,11 @@ def plasma():
                     }
                 )
         if p == focus:
-            before = {s for s, v in values.items() if v["archive"] * v["pool"] < 0}
+            before = {s for s, v in values.items() if opposite_signs(v["archive"], v["pool"])}
             after = {
                 s
                 for s, v in values.items()
-                if v["archive"] * v["pool_without_20nt"] < 0
+                if opposite_signs(v["archive"], v["pool_without_20nt"])
             }
             require(
                 [len(before), len(after), len(before - after), len(after - before)]
@@ -347,9 +351,9 @@ def thyroid():
                         "pooled": y,
                         "revised": z,
                         "abs_shift": abs(z - y),
-                        "reversal_before": int(x * y < 0),
-                        "reversal_after": int(x * z < 0),
-                        "changes_call": int((x * y < 0) != (x * z < 0)),
+                        "reversal_before": int(opposite_signs(x, y)),
+                        "reversal_after": int(opposite_signs(x, z)),
+                        "changes_call": int((opposite_signs(x, y)) != (opposite_signs(x, z))),
                         "margin": min(abs(x), abs(y), abs(z)),
                     }
                 )

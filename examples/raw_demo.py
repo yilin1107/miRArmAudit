@@ -64,6 +64,13 @@ def verify(out):
         math.isclose(float(r["low"]), math.log2(2 / 3)),
         math.isclose(float(r["high"]), math.log2(4 / 3)), r["changed_trials"] == "1",
         by_pair["tie"]["changed_trials"] == "2",
+        r["fraction_changed_trials"] == "1",
+        float(r["fraction_E"]) == float(r["top2_E"]) == 0,
+        math.isclose(float(r["closest"]), math.log2(4 / 3)),
+        r["closest_driver"] == r["fraction_closest_driver"] == "3p:1:" + A3 + "T",
+        by_pair["tie"]["fraction_closest_abs"] == "0",
+        len(by_pair["tie"]["closest_driver"].split("|")) == 2,
+        "Fraction difference" in (a / "report.html").read_text(encoding="utf-8"),
     ]
     if not all(checks):
         raise ValueError(f"Synthetic regression failed. Checks: {checks}")

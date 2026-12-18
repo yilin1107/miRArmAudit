@@ -47,7 +47,7 @@ def output(path, records, verify):
 
 
 def opposite(a, b, margin):
-    return a * b < 0 and min(abs(a), abs(b)) >= margin
+    return a * b < 0 and min(abs(a), abs(b)) >= max(margin, 1e-12)
 
 
 def raw_counts(series):

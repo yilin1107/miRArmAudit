@@ -4,7 +4,7 @@
 
 ## Start with raw FASTQ
 
-miRArmAudit 0.5.0 accepts single-end small RNA FASTQ or FASTQ.gz and a tab-separated sample sheet with sample, group and an optional path. With Python 3.11 or newer, run from the source directory or install with `python -m pip install .` and replace `python -B armcheck/mirarmaudit.py` by `mirarmaudit`.
+miRArmAudit 0.6.0 accepts single-end small RNA FASTQ or FASTQ.gz and a tab-separated sample sheet with sample, group and an optional path. With Python 3.11 or newer, run from the source directory or install with `python -m pip install .` and replace `python -B armcheck/mirarmaudit.py` by `mirarmaudit`.
 
 ~~~sh
 python -B armcheck/mirarmaudit.py run --input fastq --samples samples.tsv --species human --adapter auto --out results
@@ -12,9 +12,22 @@ python -B armcheck/mirarmaudit.py run --input fastq --samples samples.tsv --spec
 
 Open results/report.html and review qc.tsv. The human default retrieves pinned miRBase files, constructs a nested panel and runs both local and full screens. Supply --refs or --panel for offline inputs. Adapter detection checks two exact motifs and stops on weak or conflicting evidence. Supply other adapters and known flank lengths explicitly. Two-group runs include signed changes and both limits of the group contrast after single omissions. Read the [raw guide](docs/raw.md) and [range definitions](docs/ranges.md).
 
-For an offline smoke test with four synthetic libraries run `python -B examples/raw_demo.py raw_demo`. On Windows, extract the [source ZIP](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.5.0) and follow the [quickstart in Traditional Chinese](quickstart/README_zh.md). The ZIP includes the launcher, a sample sheet template and the source tree. The wheel installs the command-line tools only.
+For an offline smoke test with four synthetic libraries run `python -B examples/raw_demo.py raw_demo`. On Windows, extract the [source ZIP](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.6.0) and follow the [quickstart in Traditional Chinese](quickstart/README_zh.md). The ZIP includes the launcher, a sample sheet template and the source tree. The wheel installs the command-line tools only.
 
 See [external FASTQ checks](docs/validation.md) for two independent public sources, exact inputs, acceptance checks and limits of interpretation.
+
+## Inspect a group contrast
+
+With two groups, open `results/report.html` for event recovery, endpoint errors and the observed distance closest to zero. The report compares the two most abundant additional sequences per arm with a shortlist selected by differences in mean within-arm fractions. Both are checked against the full scan. Trace each result to its sequence in `results/ranges/trials.tsv`.
+
+For count files, supply the labels used in your panel and manifest.
+
+~~~sh
+mirarmaudit --panel panel.tsv --manifest manifest.tsv --variants exact pool --contrast A B --out audit
+mirarm-ranges --audit audit --out directions
+~~~
+
+From a checkout, try `python -B examples/shortlists.py toy`. In this [four-library example](docs/ranges.md) one shortlist recovers both limits but misses the observed contrast closest to zero. The other recovers the closest value but misses the lower limit. No network access is needed.
 
 ## Reproduce the research examples
 
@@ -89,7 +102,7 @@ From the source root run `python -m pip install .` in a virtual environment. Bui
 | `mirarmaudit` | Count targets and compare rules, with optional group contrasts and single-sequence omissions. |
 | `mirarm-panel` | Convert labeled FASTA inputs to an exact-match panel. |
 | `mirarm-custom` | Build exact and pooled definitions from mature and precursor FASTA files. |
-| `mirarm-ranges` | Report minimum, maximum, signed displacements and their sequence drivers for a completed group scan. |
+| `mirarm-ranges` | Compare both shortlists with the full scan for events, endpoints and nearest-to-zero results. Report signed changes and sequence drivers. |
 | `mirarm-rank` | Compare count-ranked subsets with the full omission scan from a completed audit. |
 | `mirarm-strand` | Flag distinct reverse complements in a supplied background. A hit alone cannot establish read orientation. |
 

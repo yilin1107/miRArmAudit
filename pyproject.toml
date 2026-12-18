@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mirarmaudit"
-version = "0.5.0"
+version = "0.6.0"
 description = "Audit the sensitivity of microRNA arm ratios to sequence definitions and individual isomiRs"
 requires-python = ">=3.11"
 readme = "README.md"

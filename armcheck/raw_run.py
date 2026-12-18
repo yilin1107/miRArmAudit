@@ -181,7 +181,7 @@ def nested(a, panel):
     return rules, source
 
 
-def report(base, info, qc):
+def report(base, info, qc, group_summary):
     esc = html.escape
     body = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>miRArmAudit | FASTQ</title>',
@@ -211,6 +211,28 @@ def report(base, info, qc):
                     'and <a href="ranges/trials.tsv">individual removals</a>. '
                     'The endpoints include the intact estimate and measure sensitivity, '
                     'without sampling uncertainty.</p>')
+        if group_summary["pairs"]:
+            size = group_summary["pairs"]
+            events = group_summary["changed_trials"]
+            body.append('<p>Both shortlists select up to two inserts per arm before checking '
+                        'coverage. The fraction method selects the smallest and largest differences '
+                        'in mean within-arm fractions. The closest estimate is an observed value. '
+                        'A range spanning zero may contain no observation at zero.</p>'
+                        '<table><tr><th>Shortlist</th><th>Eligible trials</th><th>Events found</th>'
+                        '<th>Both limits recovered</th><th>Largest endpoint error (log₂)</th>'
+                        '<th>Closest distance recovered</th></tr>')
+            for name, title in (("top2", "Abundance Top 2"), ("fraction", "Fraction difference")):
+                found = group_summary[name + "_changed_trials"]
+                event_label = f"{found}/{events}" if events else "No events"
+                matched = size - group_summary[name + "_pairs_with_missed_endpoint"]
+                closest = size - group_summary[name + "_closest_abs_missed"]
+                error = group_summary[name + "_max_E"]
+                body.append(f'<tr><td>{title}</td><td>{group_summary[name + "_trials"]}</td>'
+                            f'<td>{event_label}</td><td>{matched}/{size}</td>'
+                            f'<td>{error:.5g}</td><td>{closest}/{size}</td></tr>')
+            body.append('</table><p>Events count changes in opposite-sign status relative to the '
+                        'first rule. The last three columns compare pairs with the full scan. '
+                        '<a href="ranges/summary.json">Summary and file digests</a></p>')
         if info["paired"]:
             body.append('<p>Complete donor pairs. The mean paired difference equals the difference '
                         'of means. The audit/effects.tsv leave-one-out columns omit individual '
@@ -247,16 +269,17 @@ def run(a):
     for key in ("observations", "affected"):
         if screens["fast"][key] != screens["full"][key]:
             raise ArithmeticError("Full and local Top 1 screens disagree")
+    group_summary = None
     if contrast:
         import ranges
-        ranges.from_audit(base / "audit", base / "ranges")
+        group_summary = ranges.from_audit(base / "audit", base / "ranges")
     info = dict(version=m.VERSION, samples_sha256=m.sha(a.samples), panel_sha256=m.sha(panel),
                 panel=source, rules=rules, adapter_default=a.adapter, probe_n=PROBE,
                 min_length=a.min_length, max_length=a.max_length, min_phred=a.min_phred,
                 minimum=a.minimum, shared=a.shared, contrast=contrast, paired=a.paired,
                 reads=sum(row[8] for row in qc), retained=sum(row[13] for row in qc),
                 common_pairs=audit["variants"]["common_pairs"], **screens)
-    report(base, info, qc)
+    report(base, info, qc, group_summary)
     (base / "run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     return info
 

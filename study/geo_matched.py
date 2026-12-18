@@ -5,6 +5,8 @@ from math import isclose
 from geo_groups import PublicStudy, table, encode, require
 
 
+from geo_groups import opposite_signs
+
 def calculate():
     study = PublicStudy("GSE57780")
     acc = {(r["group"], r["donor"]): r["sample"] for r in study.meta}
@@ -40,8 +42,8 @@ def calculate():
         for i, d in enumerate(donors):
             take = {k: v[i] for k, v in effects.items()}
             omit = {k: mean(v[:i] + v[i + 1 :]) for k, v in effects.items()}
-            before = int(omit["exact"] * omit["pooled"] < 0)
-            after = int(omit["exact"] * omit["revised"] < 0)
+            before = int(opposite_signs(omit["exact"], omit["pooled"]))
+            after = int(opposite_signs(omit["exact"], omit["revised"]))
             rows.append(
                 dict(
                     series=study.series,

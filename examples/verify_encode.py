@@ -1,6 +1,6 @@
 """Recheck the two complete, nominally 43-cycle single-end ENCODE miRNA files.
 
-Use a new working directory and an installed mirarmaudit 0.5.0 CLI.
+Use a new working directory and an installed mirarmaudit 0.6.0 CLI.
 To download and run:
   python verify_encode.py --work check --fetch --refs /path/to/miRBase_cache
 To repeat checks on existing raw/, samples.tsv, and run/:
@@ -49,6 +49,10 @@ FILES = (
 )
 LIBS = [entry[1] for entry in FILES]
 PANEL = "90ed5d76369d508f8e653822d537aaf9a61fbefa2c0b8efdb3aad35a9dd887d7"
+
+
+def opposite_signs(a, b):
+    return min(abs(a), abs(b)) >= 1e-12 and a * b < 0
 
 
 def check(condition, context):
@@ -190,7 +194,7 @@ def compare(row, **expected):
 
 def verify_audit(run):
     info = json.loads((run / "run.json").read_text(encoding="utf-8"))
-    check(info["version"] == "0.5.0", "version")
+    check(info["version"] == "0.6.0", "version")
     check(info["contrast"] == ["K562", "HepG2"], "contrast")
     check(digest(run / "panel.tsv") == PANEL, "panel")
     arms = ["5p", "3p"]
@@ -295,7 +299,7 @@ def verify_audit(run):
                 for values, lib in zip(reduced, LIBS):
                     values[j] -= counts[lib][s]
                 revised = contrast(*reduced)
-                change = (first * pooled < 0) != (first * revised < 0)
+                change = opposite_signs(first, pooled) != opposite_signs(first, revised)
                 compare(
                     trials.pop((p, arm, s)),
                     first=first,

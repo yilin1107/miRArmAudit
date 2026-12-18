@@ -72,7 +72,7 @@ def main():
             cmd += ["--refs", str(args.refs)]
         subprocess.run(cmd, check=True)
     info = json.loads((run / "run.json").read_text(encoding="utf-8"))
-    assert info["version"] == "0.5.0" and info["panel"]["status"]["accepted"] == 969
+    assert info["version"] == "0.6.0" and info["panel"]["status"]["accepted"] == 969
     (qc,) = read(run / "qc.tsv")
     assert qc["adapter"] == "TGGAATTCTCGG" and qc["raw_sha256"] == SHA
     counts = Counter()

@@ -1,6 +1,6 @@
 # Reproducing the analyses
 
-Use Python 3.11 or later from the supplied 0.5.0 source. Choose a fresh output directory for every command. The public replay requires no reads or user account.
+Use Python 3.11 or later from the supplied 0.6.0 source. Choose a fresh output directory for every command. The public replay requires no reads or user account.
 
 ## Run the public workflow
 

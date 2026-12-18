@@ -47,6 +47,10 @@ RECORDS = {
 }
 
 
+def opposite_signs(a, b):
+    return min(abs(a), abs(b)) >= 1e-12 and a * b < 0
+
+
 def sha(p):
     with p.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
@@ -276,7 +280,7 @@ def verify(out, prefix, source, metadata):
                 same(trial["revised"], result)
                 same(trial["delta"], result - b)
                 assert int(trial["changed_opposite"]) == int(
-                    (a * b < 0) != (a * result < 0)
+                    opposite_signs(a, b) != opposite_signs(a, result)
                 )
                 allvals.append(result)
                 if rank <= 2:

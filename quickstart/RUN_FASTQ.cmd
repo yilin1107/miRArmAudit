@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 set "PYTHONNOUSERSITE=1"
 set "PYTHONPATH="
 set "TOOL=..\armcheck\mirarmaudit.py"
-echo miRArmAudit 0.5.0 - single-end small RNA FASTQ
+echo miRArmAudit 0.6.0 - single-end small RNA FASTQ
 if not exist "%TOOL%" goto nosource
 if not exist "fastq\" mkdir "fastq"
 if not exist "fastq\" goto badfolder

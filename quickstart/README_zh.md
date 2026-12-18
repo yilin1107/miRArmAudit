@@ -1,4 +1,4 @@
-# miRArmAudit 0.5.0｜Windows 快速上手
+# miRArmAudit 0.6.0｜Windows 快速上手
 
 適用於單端 small RNA-seq 的四行式 FASTQ 或 FASTQ.gz。先核對建庫方式、讀序方向及隨機側翼長度。分析依原讀序方向進行。雙端資料、拆分樣本索引、移除 UMI 重複讀序等步驟需要先行處理。
 
@@ -52,6 +52,10 @@ S2	plasma	S2.fastq.gz	TGGAATTCTCGG	4	4
 | `audit/report.html` | 共同覆蓋的配對、計數規則差異、逐一移除變異序列。 |
 | `fast/summary.tsv`、`full/summary.tsv` | 各文庫每臂 Top 1 快篩與完整掃描結果。 |
 | `ranges/ranges.tsv` | 兩組比較的上下限與造成端點的序列。範圍包含原始池化估計，描述計數選擇造成的變化，無法當作信賴區間。 |
+| `ranges/trials.tsv` | 各序列的讀數排名、組間占比差、兩種短名單的選取結果、判定變化及離零程度。 |
+| `ranges/summary.json` | 兩種短名單各自找到的事件、漏掉端點或最小離零距離的配對數，以及最大端點誤差。 |
 | `run.json` | 成功執行的參數與摘要，便於日後複核。 |
+
+有兩組時，流程會自動比較豐度 Top 2、占比差排序與完整掃描。每一臂各選取組間平均占比差最小及最大的序列。請在 `ranges/ranges.tsv` 比較 `top2_E` 與 `fraction_E`，數值為相對於完整掃描的兩端誤差較大值。`closest` 是完整掃描中最接近零的實際組間差，保留正負號。`closest_driver` 標示序列或原始池化值 `intact`。可在原始碼根目錄執行 `py -3.12 -B examples/shortlists.py toy` 試算四文庫人工範例。
 
 預設兩條臂在兩種規則下都至少要有 10 條讀序。共同覆蓋為零時，請先查看逐文庫的 `full/eligibility.tsv`，避免把未達門檻解讀成無影響。其他參數與人工範例可參考[完整說明](../docs/raw.md)。

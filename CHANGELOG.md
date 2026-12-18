@@ -1,5 +1,12 @@
 # Changes
 
+## 0.6.0 · 19 December 2026
+
+- Compare selection by signed differences in mean within-arm fractions with abundance Top 2 in `mirarm-ranges` and two-group `mirarmaudit run`. Selection uses rational scores reconstructed from integer per-library counts.
+- Append endpoint errors, signed results nearest zero, driver identities, shortlist flags and trial margins to the existing tables. Two-group FASTQ reports include a summary of shortlist performance.
+- Preserve binary64 values across counter TSV round trips. Absolute contrasts below 10⁻¹² are ties. Endpoint and closest-distance recovery use a separate tolerance of 10⁻¹⁰.
+- Include an [offline example](docs/ranges.md) with four artificial libraries and regression tests for boundary values, ties, coverage and incomplete trial data.
+
 ## 0.5.0 · 18 December 2026
 
 - Added the Windows quickstart, a sample sheet template and external FASTQ checks in [validation](docs/validation.md).
