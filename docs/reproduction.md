@@ -1,6 +1,6 @@
 # Reproducing the analyses
 
-Use Python 3.11 or later from the [versioned source](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.4.0). Choose a fresh output directory for every command. The public replay requires no reads or user account.
+Use Python 3.11 or later from the supplied 0.5.0 source. Choose a fresh output directory for every command. The public replay requires no reads or user account.
 
 ## Run the public workflow
 
@@ -49,8 +49,8 @@ python -B local_screen.py --panel replay/pools/panel.tsv --manifest manifest.tsv
 python -B local_screen.py --panel replay/pools/panel.tsv --manifest manifest.tsv --rules miRBase pool --donors donors.tsv --screen local-top1 --out top1
 ```
 
-Omit `--donors` when grouping is unknown. The full scan reports every influential omission. Compare results using the same sharing policy, threshold and eligible observations. Check positive support before treating an out-of-donor rank as informative. For a two-group comparison add `--contrast A B` to the first command with the exact group labels. The difference of two means does not account for pairing.
+Omit `--donors` when grouping is unknown. The full scan reports every influential omission. Compare results using the same sharing policy, threshold and eligible observations. Check positive support before treating an out-of-donor rank as informative. For a two-group comparison add `--contrast A B` to the first command with the exact group labels. For a balanced two-condition paired design the difference of means equals the mean paired difference. The raw command can check this structure using --paired.
 
 ## Scope of each source
 
-[Plasma protocol comparisons](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE118125), [circulating small RNAs](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199533) and [thyroid tissues](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57780) are separate public studies. The example commands accept user-prepared inserts and manifests. They do not download these studies, infer donor identities or reproduce matched-tissue permutations. Protect input lists, reports, sequences and file fingerprints according to their data-use terms.
+[Plasma protocol comparisons](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE118125), [circulating small RNAs](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199533) and [thyroid tissues](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57780) are separate public studies. Use the [study workflow](study.md) for retrieval, donor assignment, coverage sensitivity, within-patient estimates and reproduction of Figures 1–6. Protect sample lists, results and fingerprints according to their terms.

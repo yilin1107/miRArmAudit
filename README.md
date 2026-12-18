@@ -2,9 +2,27 @@
 
 **How much does the choice of a mature sequence change the apparent balance of the two microRNA arms?** miRArmAudit counts exact insert matches under alternative sequence definitions and compares log₂(5p / 3p). It can remove each additional isomiR in turn to identify which sequences change a conclusion.
 
-## Try it offline
+## Start with raw FASTQ
 
-Download and extract the [v0.4.0 source](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.4.0), or clone the repository. In its root directory, run the following commands with Python 3.11 or later. The source scripts use only the Python standard library. This example and the tests require no network access.
+miRArmAudit 0.5.0 accepts single-end small RNA FASTQ or FASTQ.gz and a tab-separated sample sheet with sample, group and an optional path. With Python 3.11 or newer, run from the source directory or install with `python -m pip install .` and replace `python -B armcheck/mirarmaudit.py` by `mirarmaudit`.
+
+~~~sh
+python -B armcheck/mirarmaudit.py run --input fastq --samples samples.tsv --species human --adapter auto --out results
+~~~
+
+Open results/report.html and review qc.tsv. The human default retrieves pinned miRBase files, constructs a nested panel and runs both local and full screens. Supply --refs or --panel for offline inputs. Adapter detection checks two exact motifs and stops on weak or conflicting evidence. Supply other adapters and known flank lengths explicitly. Two-group runs include signed changes and both limits of the group contrast after single omissions. Read the [raw guide](docs/raw.md) and [range definitions](docs/ranges.md).
+
+For an offline smoke test with four synthetic libraries run `python -B examples/raw_demo.py raw_demo`. On Windows, extract the [source ZIP](https://github.com/yilin1107/miRArmAudit/releases/tag/v0.5.0) and follow the [quickstart in Traditional Chinese](quickstart/README_zh.md). The ZIP includes the launcher, a sample sheet template and the source tree. The wheel installs the command-line tools only.
+
+See [external FASTQ checks](docs/validation.md) for two independent public sources, exact inputs, acceptance checks and limits of interpretation.
+
+## Reproduce the research examples
+
+See the [study guide](docs/study.md) for the offline and upstream modes of study/reproduce.py. The study scripts use separate research inputs and scientific Python packages. The software alone includes an artificial example. No sample data are uploaded.
+
+## Try the counter offline
+
+From this source tree, run the following commands with Python 3.11 or later. The core tool and tests require only the standard library.
 
 ```sh
 python -B examples/demo.py demo
@@ -15,7 +33,7 @@ Open `demo/audit/report.html`. The example constructs two pairs and four librari
 
 ## Reproduce the public analyses
 
-Run the workflow below from a source checkout. It retrieves complete public reference files and counts for synthetic standards over HTTPS. It verifies the inputs, runs the benchmark, compares two annotation policies and builds fixed-start 3′ pools. No sample or target list is uploaded.
+Run the reference and mapped standards workflow below from a source checkout. It retrieves complete public reference files and counts for synthetic standards over HTTPS. It verifies the inputs, runs the benchmark, compares two annotation policies and builds fixed-start 3′ pools. No sample or target list is uploaded.
 
 ```sh
 python -B examples/replay.py --out replay
@@ -44,7 +62,7 @@ Prepare UTF-8 tab-separated files with header rows.
 | Counts | `sequence`, `count` | Exactly two columns. Use nonnegative integer counts of complete inserts. Trimmed four-line FASTQ files with `.fastq` or `.fq` extensions also work. Both formats support gzip. |
 | Optional donor map | `sample`, `donor` | For the local screen, identify libraries from the same donor so their counts can be excluded together when ranking by other donors. |
 
-Prepare adapters and read orientation upstream. The counter matches the complete insert without alignment, trimming or mismatch tolerance. Use FASTA files you have permission to process, or define a panel yourself. The [example commands](EXAMPLES.md#run-individual-stages) also show how to build the two rules from paired mature and precursor FASTA records.
+For direct counting, supply trimmed inserts in the sequenced orientation. The separate run command performs adapter trimming on raw input. The counter matches the complete insert without alignment, trimming or mismatch tolerance. Use FASTA files you have permission to process, or define a panel yourself. The [example commands](EXAMPLES.md#run-individual-stages) also show how to build the two rules from paired mature and precursor FASTA records.
 
 ```sh
 python armcheck/mirarmaudit.py --panel panel.tsv --manifest manifest.tsv --variants exact pool --out audit
@@ -71,10 +89,11 @@ From the source root run `python -m pip install .` in a virtual environment. Bui
 | `mirarmaudit` | Count targets and compare rules, with optional group contrasts and single-sequence omissions. |
 | `mirarm-panel` | Convert labeled FASTA inputs to an exact-match panel. |
 | `mirarm-custom` | Build exact and pooled definitions from mature and precursor FASTA files. |
+| `mirarm-ranges` | Report minimum, maximum, signed displacements and their sequence drivers for a completed group scan. |
 | `mirarm-rank` | Compare count-ranked subsets with the full omission scan from a completed audit. |
 | `mirarm-strand` | Flag distinct reverse complements in a supplied background. A hit alone cannot establish read orientation. |
 
-Run `python local_screen.py --help` in the source checkout for the companion screen. The companion, worked example and tests are distributed with the source and are separate from the installed commands.
+Run `python local_screen.py --help` in the source checkout for the companion screen. The installed FASTQ workflow runs both screens. The standalone wrapper, examples and tests are included in the source distribution.
 
 ## License, attribution and privacy
 

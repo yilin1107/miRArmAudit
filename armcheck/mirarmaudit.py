@@ -10,13 +10,14 @@ import html
 import json
 import math
 import platform
+import sys
 import re
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 from statistics import mean, median
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 ARMS = ("5p", "3p")
 LABEL = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.:+-]*$")
 
@@ -682,7 +683,10 @@ def report(base, info, data, between, preview=()):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["run"]:
+        import raw_run
+        return raw_run.main(sys.argv[2:])
+    p = argparse.ArgumentParser(description=__doc__, epilog="For raw FASTQ use mirarmaudit run --help.")
     p.add_argument("--version", action="version", version=VERSION)
     for opt in ("panel", "manifest", "out"):
         p.add_argument("--" + opt, type=Path, required=True)

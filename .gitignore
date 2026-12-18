@@ -34,3 +34,8 @@ work/
 *.zip
 *.fq.gz
 *.fastq.gz
+!quickstart/samples_template.tsv
+quickstart/results_*/
+quickstart/fastq/
+raw_demo/
+validation-run/

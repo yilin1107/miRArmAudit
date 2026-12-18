@@ -5,10 +5,10 @@ type: software
 abstract: "Command-line tools to compare microRNA arm ratios, test individual isomiR omissions, rebuild reference panels and reproduce synthetic mixture benchmarks."
 authors:
   - name: "miRArmAudit contributors"
-version: "0.4.0"
-date-released: 2026-12-18
+version: "0.5.0"
 repository-code: "https://github.com/yilin1107/miRArmAudit"
-url: "https://github.com/yilin1107/miRArmAudit/releases/tag/v0.4.0"
+url: "https://github.com/yilin1107/miRArmAudit/releases/tag/v0.5.0"
+date-released: 2026-12-18
 license: MIT
 keywords:
   - microRNA
